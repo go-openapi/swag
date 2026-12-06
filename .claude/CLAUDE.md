@@ -11,7 +11,7 @@ See [docs/MAINTAINERS.md](../docs/MAINTAINERS.md) for CI/CD, release process, an
 
 ## Workspace & Modules
 
-Go workspace (`go.work`, Go 1.24). Contains 15+ modules:
+Go workspace (`go.work`, Go 1.26). Contains 15+ modules:
 
 | Module | Purpose |
 |--------|---------|
@@ -30,6 +30,8 @@ Go workspace (`go.work`, Go 1.24). Contains 15+ modules:
 | `yamlutils` | YAML-to-JSON conversion, ordered YAML documents |
 
 Inter-module dependencies use `replace` directives pointing to local paths.
+
+`mangling` is now frozen and maintenance of the newer mangler has moved to <https://github.com/go-openapi/codegen> (module `mangling`).
 
 ## Testing
 

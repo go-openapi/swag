@@ -32,6 +32,11 @@ You may also use it standalone for your projects.
 
 ## Announcements
 
+* **2026-12-6** : the `mangling` module is now frozen. A new API for mangling strings is
+  now available at [`codegen/mangling`][mangling-url]. `go-swagger` and `codescan` have now switched
+  to the new mangler (`go-swagger` still offers backward-compatible calls to `go-openapi/swag/mangling`.
+  The `mangling` module will be deprecated next year.
+
 * **2025-12-19** : new community chat on discord
   * a new discord community channel is available to be notified of changes and support users
 
@@ -70,7 +75,7 @@ Child modules will continue to evolve and some new ones may be added in the futu
 | `jsonname`    | JSON utilities (deprecated) | infer JSON names from `go` properties<br />use `github.com/go-openapi/jsonpointer/jsonname` instead |
 | `jsonutils`   | JSON utilities | fast json concatenation<br />read and write JSON from and to dynamic `go` data structures<br />~require `github.com/mailru/easyjson`~<br /> |
 | `loading`     | file loading | load from file or http<br />require `./yamlutils`<br /> |
-| `mangling`    | safe name generation | name mangling for `go`<br /> |
+| `mangling`    | safe name generation (**frozen**)| name mangling for `go`<br />superseded by [`codegen/mangling`][mangling-url] |
 | `netutils`    | networking utilities | host, port from address<br /> |
 | `pools`       | utilities to work with sync.Pools | |
 | `stringutils` | `string` utilities | search in slice (with case-insensitive)<br />split/join query parameters as arrays<br /> |
@@ -219,3 +224,4 @@ Maintainers can cut a new release by either:
 [contributing-doc-site]: https://go-openapi.github.io/doc-site/contributing/contributing/index.html
 [maintainers-doc-site]: https://go-openapi.github.io/doc-site/maintainers/index.html
 [style-doc-site]: https://go-openapi.github.io/doc-site/contributing/style/index.html
+[mangling-url]: https://github.com/go-openapi/codegen/tree/master/mangling

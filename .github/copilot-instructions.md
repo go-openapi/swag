@@ -14,7 +14,7 @@ external dependencies.
 
 ## Workspace & Modules
 
-Go workspace (`go.work`, Go 1.24) with 15+ modules including:
+Go workspace (`go.work`, Go 1.26) with 15+ modules including:
 `conv`, `cmdutils`, `fileutils`, `jsonname`, `jsonutils`, `loading`,
 `mangling`, `netutils`, `stringutils`, `typeutils`, `yamlutils`, and others.
 
