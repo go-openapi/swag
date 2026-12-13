@@ -8,6 +8,7 @@ import (
 	"strings"
 	"testing"
 
+	yamlerrors "github.com/go-openapi/go-yaml/errors"
 	"github.com/go-openapi/testify/v2/assert"
 	"github.com/go-openapi/testify/v2/require"
 )
@@ -32,32 +33,20 @@ func aliasBomb(levels, fan int) []byte {
 
 func TestAliasExpansion(t *testing.T) {
 	t.Run("an alias bomb should be rejected, not expanded", func(t *testing.T) {
-		doc, err := BytesToYAMLDoc(aliasBomb(20, 2))
-		require.NoError(t, err) // the parse step keeps aliases unexpanded
-
-		_, err = YAMLToJSON(doc)
-		require.Error(t, err)
-		assert.ErrorIs(t, err, ErrYAML)
-		assert.Contains(t, err.Error(), "excessive aliasing")
+		_, err := BytesToJSON(aliasBomb(20, 2))
+		require.ErrorIs(t, err, ErrYAML)
+		require.ErrorIs(t, err, yamlerrors.ErrExcessiveAliasing)
 	})
 
 	t.Run("a self-referential anchor should error cleanly as a cycle", func(t *testing.T) {
-		doc, err := BytesToYAMLDoc([]byte("a: &a\n  b: *a\n"))
-		require.NoError(t, err)
-
-		_, err = YAMLToJSON(doc)
-		require.Error(t, err)
-		assert.ErrorIs(t, err, ErrYAML)
-		assert.Contains(t, err.Error(), "contains itself")
+		_, err := BytesToJSON([]byte("a: &a\n  b: *a\n"))
+		require.ErrorIs(t, err, ErrYAML)
 		// the cycle is caught explicitly, not by exhausting the depth guard
-		assert.NotContains(t, err.Error(), "maximum nesting depth")
+		assert.Contains(t, err.Error(), "cycle")
 	})
 
 	t.Run("legitimate, bounded alias use should still resolve", func(t *testing.T) {
-		doc, err := BytesToYAMLDoc([]byte("defs: &d [1, 2, 3]\na: *d\nb: *d\n"))
-		require.NoError(t, err)
-
-		out, err := YAMLToJSON(doc)
+		out, err := BytesToJSON([]byte("defs: &d [1, 2, 3]\na: *d\nb: *d\n"))
 		require.NoError(t, err)
 		assert.JSONEq(t, `{"defs":[1,2,3],"a":[1,2,3],"b":[1,2,3]}`, string(out))
 	})

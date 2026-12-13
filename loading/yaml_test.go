@@ -7,7 +7,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"testing/fstest"
 
+	"github.com/go-openapi/swag/yamlutils"
 	_ "github.com/go-openapi/testify/enable/yaml/v2" // enable YAMLEq in testify
 	"github.com/go-openapi/testify/v2/assert"
 	"github.com/go-openapi/testify/v2/require"
@@ -29,6 +31,37 @@ func TestYAMLDoc(t *testing.T) {
 		s, err := YAMLDoc(serv.URL)
 		require.NoError(t, err)
 		require.NotNil(t, s)
+	})
+
+	t.Run("should pass YAML options", func(t *testing.T) {
+		filesystem := WithFS(fstest.MapFS{"spec.yaml": {Data: []byte("a: yes\na: no\n")}})
+		lenient := WithYAMLOptions(yamlutils.WithAllowDuplicateKeys())
+
+		doc, err := YAMLDoc("spec.yaml", filesystem, lenient)
+		require.NoError(t, err)
+		assert.JSONEq(t, `{"a":"yes"}`, string(doc))
+
+		// the options of two calls add up
+		doc, err = YAMLDoc("spec.yaml", filesystem, lenient, WithYAMLOptions(yamlutils.WithYAML11()))
+		require.NoError(t, err)
+		assert.JSONEq(t, `{"a":true}`, string(doc))
+
+		for _, load := range []func(string, ...Option) error{
+			func(path string, opts ...Option) error { _, err := YAMLDoc(path, opts...); return err },
+			func(path string, opts ...Option) error { _, err := YAMLData(path, opts...); return err },
+		} {
+			require.NoError(t, load("spec.yaml", filesystem, lenient))
+			require.ErrorIs(t, load("spec.yaml", filesystem), yamlutils.ErrYAML)
+		}
+	})
+
+	t.Run("should load a document for YAMLToJSON", func(t *testing.T) {
+		data, err := YAMLData("spec.yaml", WithFS(fstest.MapFS{"spec.yaml": {Data: []byte("a: 1\n")}}))
+		require.NoError(t, err)
+
+		doc, err := yamlutils.YAMLToJSON(data) //nolint:staticcheck // checks that the two deprecated functions still work together
+		require.NoError(t, err)
+		assert.JSONEq(t, `{"a":1}`, string(doc))
 	})
 
 	t.Run("should not retrieve any doc", func(t *testing.T) {
