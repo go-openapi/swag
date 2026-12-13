@@ -9,7 +9,6 @@ require (
 )
 
 require (
-	github.com/go-openapi/swag/conv v0.30.0 // indirect
 	github.com/go-openapi/swag/pools v0.30.0 // indirect
 	github.com/go-openapi/swag/typeutils v0.30.0 // indirect
 	github.com/go-openapi/testify/enable/yaml/v2 v2.8.2 // indirect
@@ -18,7 +17,6 @@ require (
 )
 
 replace (
-	github.com/go-openapi/swag/conv => ../../../conv
 	github.com/go-openapi/swag/jsonutils => ../../../jsonutils
 	github.com/go-openapi/swag/jsonutils/adapters/easyjson => ../easyjson
 	github.com/go-openapi/swag/jsonutils/fixtures_test => ../../fixtures_test

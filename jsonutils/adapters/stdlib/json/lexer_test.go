@@ -166,11 +166,6 @@ func TestLexer(t *testing.T) {
 		require.TrueT(t, l.Ok())
 		require.InDelta(t, float64(123.4), n, epsilon)
 
-		l.next = token{Token: 123.4}
-		n = l.Number()
-		require.TrueT(t, l.Ok())
-		require.InDelta(t, float64(123.4), n, epsilon)
-
 		l.next = token{Token: "123.4"}
 		n = l.Number()
 		require.FalseT(t, l.Ok())
