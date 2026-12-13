@@ -8,7 +8,6 @@ import (
 	"math"
 	"strconv"
 
-	"github.com/go-openapi/swag/conv"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/jsonutils/adapters/ifaces"
 
@@ -242,13 +241,14 @@ func (s *MapItem) asInterface(in *jlexer.Lexer, budget int) any {
 		return in.String()
 
 	case jlexer.TokenNumber:
-		// determine if we may use an integer type
-		n := in.JsonNumber().String()
-		f, _ := strconv.ParseFloat(n, 64)
-		if conv.IsFloat64AJSONInteger(f) {
-			return int64(math.Trunc(f))
+		n, err := parseNumber(in.JsonNumber().String())
+		if err != nil {
+			in.AddError(err)
+
+			return nil
 		}
-		return f
+
+		return n
 
 	case jlexer.TokenBool:
 		return in.Bool()
@@ -309,4 +309,33 @@ func (s *MapItem) asInterface(in *jlexer.Lexer, budget int) any {
 
 		return nil
 	}
+}
+
+// parseNumber converts a JSON number literal to an int64 or a float64.
+//
+// A literal which denotes an integer, such as 12, 1.0 or 1e3, yields an int64.
+// Any other number yields a float64.
+//
+// The int64 is exact when the literal is made of digits only.
+// With a decimal point or an exponent, the literal goes through a float64,
+// so it yields an int64 only up to 2^53-1 in absolute value.
+//
+// A number that overflows a float64 is an error.
+func parseNumber(literal string) (any, error) {
+	const maxSafeInteger = 1<<53 - 1
+
+	if i, err := strconv.ParseInt(literal, 10, 64); err == nil {
+		return i, nil
+	}
+
+	f, err := strconv.ParseFloat(literal, 64)
+	if err != nil {
+		return nil, err
+	}
+
+	if f == math.Trunc(f) && math.Abs(f) <= maxSafeInteger {
+		return int64(f), nil
+	}
+
+	return f, nil
 }

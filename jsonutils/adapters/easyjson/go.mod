@@ -1,7 +1,6 @@
 module github.com/go-openapi/swag/jsonutils/adapters/easyjson
 
 require (
-	github.com/go-openapi/swag/conv v0.30.0
 	github.com/go-openapi/swag/jsonutils v0.30.0
 	github.com/go-openapi/swag/jsonutils/fixtures_test v0.30.0
 	github.com/go-openapi/swag/pools v0.30.0
@@ -17,7 +16,6 @@ require (
 )
 
 replace (
-	github.com/go-openapi/swag/conv => ../../../conv
 	github.com/go-openapi/swag/jsonutils => ../../../jsonutils
 	github.com/go-openapi/swag/jsonutils/fixtures_test => ../../../jsonutils/fixtures_test
 	github.com/go-openapi/swag/pools => ../../../pools
