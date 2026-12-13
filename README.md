@@ -80,7 +80,7 @@ Child modules will continue to evolve and some new ones may be added in the futu
 | `pools`       | utilities to work with sync.Pools | |
 | `stringutils` | `string` utilities | search in slice (with case-insensitive)<br />split/join query parameters as arrays<br /> |
 | `typeutils`   | `go` types utilities | check the zero value for any type<br />safe check for a nil value<br /> |
-| `yamlutils`   | YAML utilities | converting YAML to JSON<br />loading YAML into a dynamic YAML document<br />maintaining the original order of keys in YAML objects<br />require `./jsonutils`<br />~require `github.com/mailru/easyjson`~<br />require `go.yaml.in/yaml/v3`<br /> |
+| `yamlutils`   | YAML utilities | converting YAML to JSON, with the original order of keys<br />require `./jsonutils`<br />~require `github.com/mailru/easyjson`~<br />require `github.com/go-openapi/go-yaml`<br />require `go.yaml.in/yaml/v3`<br /> |
 
 ---
 
@@ -89,7 +89,7 @@ Child modules will continue to evolve and some new ones may be added in the futu
 The root module `github.com/go-openapi/swag` at the repo level maintains a few
 dependencies outside of the standard library.
 
-* YAML utilities depend on `go.yaml.in/yaml/v3`
+* YAML utilities depend on `github.com/go-openapi/go-yaml`, and on `go.yaml.in/yaml/v3` for the deprecated `YAMLMapSlice`
 * JSON utilities depend on their registered adapter module:
     * by default, only the standard library is used
     * `github.com/mailru/easyjson` is now only a dependency for module
