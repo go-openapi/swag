@@ -1,16 +1,16 @@
 module github.com/go-openapi/swag/jsonutils
 
 require (
-	github.com/go-openapi/swag/jsonutils/fixtures_test v0.30.0
-	github.com/go-openapi/swag/pools v0.30.0
-	github.com/go-openapi/swag/typeutils v0.30.0
+	github.com/go-openapi/swag/jsonutils/fixtures_test v0.30.1
+	github.com/go-openapi/swag/pools v0.30.1
+	github.com/go-openapi/swag/typeutils v0.30.1
 	github.com/go-openapi/testify/v2 v2.9.0
 )
 
 require (
 	github.com/go-openapi/core/json v0.0.5 // indirect
 	github.com/go-openapi/go-yaml v0.0.6 // indirect
-	github.com/go-openapi/swag/conv v0.30.0 // indirect
+	github.com/go-openapi/swag/conv v0.30.1 // indirect
 )
 
 replace (
