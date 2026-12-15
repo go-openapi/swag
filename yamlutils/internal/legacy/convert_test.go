@@ -153,7 +153,7 @@ func TestMapKeyTypes(t *testing.T) {
 
 func TestYAMLEdgeCases(t *testing.T) {
 	t.Run("should never happen because never called in the context of arrays", func(t *testing.T) {
-		_, err := newYAMLWalker().document(&yaml.Node{
+		_, err := newYAMLWalker(nil).document(&yaml.Node{
 			Content: []*yaml.Node{
 				{},
 				{},
@@ -163,7 +163,7 @@ func TestYAMLEdgeCases(t *testing.T) {
 	})
 
 	t.Run("should never happen unless the document representation is corrupted", func(t *testing.T) {
-		_, err := newYAMLWalker().sequence(&yaml.Node{
+		_, err := newYAMLWalker(nil).sequence(&yaml.Node{
 			Content: []*yaml.Node{
 				{
 					Kind: yaml.Kind(99), // illegal kind
