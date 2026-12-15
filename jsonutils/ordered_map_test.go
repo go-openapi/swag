@@ -31,7 +31,7 @@ func TestJSONMapSlice(t *testing.T) {
 					jazon, err := json.Marshal(data)
 					require.NoError(t, err)
 
-					fixtures.JSONEqualOrderedBytes(t, input, jazon)
+					require.JSONEqOrderedBytes(t, input, jazon)
 				})
 			})
 		})
@@ -48,7 +48,7 @@ func TestJSONMapSlice(t *testing.T) {
 			jazon, err := json.Marshal(data)
 			require.NoError(t, err)
 
-			fixtures.JSONEqualOrderedBytes(t, input, jazon) // specifically check the same order, not require.JSONEq()
+			require.JSONEqOrderedBytes(t, input, jazon) // specifically check the same order, not require.JSONEq()
 		}
 	})
 
@@ -98,7 +98,7 @@ func TestJSONMapSlice(t *testing.T) {
 			// the order of keys may is maintained
 			jazon, err := WriteJSON(target)
 			require.NoError(t, err)
-			fixtures.JSONEqualOrderedBytes(t, input, jazon)
+			require.JSONEqOrderedBytes(t, input, jazon)
 		}
 	})
 

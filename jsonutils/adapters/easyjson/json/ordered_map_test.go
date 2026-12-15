@@ -6,7 +6,6 @@ package json
 import (
 	"testing"
 
-	fixtures "github.com/go-openapi/swag/jsonutils/fixtures_test"
 	"github.com/go-openapi/testify/v2/require"
 )
 
@@ -34,7 +33,7 @@ func TestSetOrdered(t *testing.T) {
 		jazon, err := m.MarshalJSON()
 		require.NoError(t, err)
 
-		fixtures.JSONEqualOrderedBytes(t, []byte(`{"a":1,"c":"y","b":2}`), jazon)
+		require.JSONEqOrderedBytes(t, []byte(`{"a":1,"c":"y","b":2}`), jazon)
 	})
 
 	t.Run("should reset keys", func(t *testing.T) {

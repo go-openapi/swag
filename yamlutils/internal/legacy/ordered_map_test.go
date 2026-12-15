@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	fixtures "github.com/go-openapi/swag/jsonutils/fixtures_test"
+	_ "github.com/go-openapi/testify/enable/go-yaml/v2" // enable YAMLEqOrdered in testify
 	"github.com/go-openapi/testify/v2/assert"
 	"github.com/go-openapi/testify/v2/require"
 	yaml "go.yaml.in/yaml/v3"
@@ -55,7 +56,7 @@ func TestOrderedMap(t *testing.T) {
 						require.NotEmpty(t, jazon) // "null" token
 					}
 					// check an exact match of JSON tokens, so this is stricter than require.JSONEq
-					fixtures.JSONEqualOrderedBytes(t, test.JSONBytes(), jazon)
+					require.JSONEqOrderedBytes(t, test.JSONBytes(), jazon)
 				})
 			})
 
@@ -67,14 +68,14 @@ func TestOrderedMap(t *testing.T) {
 					j, err := data.MarshalJSON()
 					require.NoError(t, err)
 
-					fixtures.JSONEqualOrderedBytes(t, test.JSONBytes(), j)
+					require.JSONEqOrderedBytes(t, test.JSONBytes(), j)
 				})
 
 				t.Run("should marshal back to YAML", func(t *testing.T) {
 					y, err := json.Marshal(data)
 					require.NoError(t, err)
 					// check an exact match of YAML tokens, so this is stricter than require.YAMLEq
-					fixtures.YAMLEqualOrdered(t, test.YAMLPayload, string(y))
+					require.YAMLEqOrdered(t, test.YAMLPayload, string(y))
 				})
 			})
 		})
@@ -140,7 +141,7 @@ func TestMarshalYAML(t *testing.T) {
 				jazon, err := json.Marshal(data)
 				require.NoError(t, err)
 				// check an exact match of JSON tokens, so this is stricter than require.JSONEqual
-				fixtures.JSONEqualOrderedBytes(t, input, jazon)
+				require.JSONEqOrderedBytes(t, input, jazon)
 			})
 		})
 	})
@@ -264,7 +265,7 @@ float:
 			b, ok := y.([]byte)
 			require.TrueT(t, ok)
 
-			fixtures.YAMLEqualOrdered(t, expected, string(b))
+			require.YAMLEqOrdered(t, expected, string(b))
 		})
 	})
 }

@@ -56,33 +56,3 @@ func TestLoadFixture(t *testing.T) {
 		MustLoadFixture(EmbeddedFixtures, "ordered_fixtures.yaml")
 	})
 }
-
-func TestJSONEqOrdered(t *testing.T) {
-	JSONEqualOrdered(t,
-		`{"a": 1.0, "b": "x"   , "c": 1e-2}`,
-		`{"a"  : 1,"b":"x","c": 0.01}`,
-	)
-}
-
-func TestYAMLEqOrdered(t *testing.T) {
-	y1 := `
----
-a:
-  b:
-    c: [1,2,3]
-b: true
-`
-
-	y2 := `
-b: true
-a:
-  b:
-    c:
-      - 1
-      - 2
-      - 3
-`
-	YAMLEqualOrdered(t,
-		y1, y2,
-	)
-}

@@ -42,7 +42,7 @@ func TestSetOrdered(t *testing.T) {
 		jazon, err := m.MarshalJSON()
 		require.NoError(t, err)
 
-		fixtures.JSONEqualOrderedBytes(t, []byte(`{"a":1,"c":"y","b":2}`), jazon)
+		require.JSONEqOrderedBytes(t, []byte(`{"a":1,"c":"y","b":2}`), jazon)
 	})
 
 	t.Run("should reset keys", func(t *testing.T) {
@@ -79,7 +79,7 @@ func TestMapSlice(t *testing.T) {
 				jazon, err := stdjson.Marshal(data)
 				require.NoError(t, err)
 
-				fixtures.JSONEqualOrderedBytes(t, test.JSONBytes(), jazon)
+				require.JSONEqOrderedBytes(t, test.JSONBytes(), jazon)
 			})
 
 			t.Run("should keep the order of keys", func(t *testing.T) {
@@ -93,7 +93,7 @@ func TestMapSlice(t *testing.T) {
 					jazon, err := stdjson.Marshal(data)
 					require.NoError(t, err)
 
-					fixtures.JSONEqualOrderedBytes(t, input, jazon) // specifically check the same order, not require.JSONEq()
+					require.JSONEqOrderedBytes(t, input, jazon) // specifically check the same order, not require.JSONEq()
 				}
 			})
 		})
