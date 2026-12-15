@@ -10,7 +10,7 @@ import (
 	"testing/fstest"
 
 	"github.com/go-openapi/swag/yamlutils"
-	_ "github.com/go-openapi/testify/enable/yaml/v2" // enable YAMLEq in testify
+	_ "github.com/go-openapi/testify/enable/go-yaml/v2" // enable YAMLEq in testify
 	"github.com/go-openapi/testify/v2/assert"
 	"github.com/go-openapi/testify/v2/require"
 )

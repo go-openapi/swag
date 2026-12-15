@@ -1,13 +1,14 @@
 module github.com/go-openapi/swag/yamlutils
 
 require (
-	github.com/go-openapi/go-yaml v0.0.5
+	github.com/go-openapi/go-yaml v0.0.6
 	github.com/go-openapi/swag/conv v0.30.0
 	github.com/go-openapi/swag/jsonutils v0.30.0
 	github.com/go-openapi/swag/jsonutils/fixtures_test v0.30.0
 	github.com/go-openapi/swag/typeutils v0.30.0
-	github.com/go-openapi/testify/enable/yaml/v2 v2.8.2
-	github.com/go-openapi/testify/v2 v2.8.2
+	github.com/go-openapi/testify/enable/go-yaml/v2 v2.9.0
+	github.com/go-openapi/testify/enable/yaml/v2 v2.9.0
+	github.com/go-openapi/testify/v2 v2.9.0
 	go.yaml.in/yaml/v3 v3.0.6
 )
 

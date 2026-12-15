@@ -7,7 +7,6 @@ import (
 	"encoding/json"
 	"testing"
 
-	fixtures "github.com/go-openapi/swag/jsonutils/fixtures_test"
 	"github.com/go-openapi/testify/v2/assert"
 	"github.com/go-openapi/testify/v2/require"
 )
@@ -37,10 +36,10 @@ func TestYAMLMapSlice(t *testing.T) {
 					})
 
 					t.Run("should marshal back to JSON", func(t *testing.T) {
-						jazon, err := json.Marshal(data)
+						remarshaled, err := json.Marshal(data)
 						require.NoError(t, err)
 						// check an exact match of JSON tokens, so this is stricter than require.JSONEqual
-						fixtures.JSONEqualOrderedBytes(t, jazon, jazon)
+						require.JSONEqOrderedBytes(t, jazon, remarshaled)
 					})
 				})
 			})

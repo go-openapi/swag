@@ -60,7 +60,7 @@ func TestAdapter(t *testing.T) {
 					jazon, err := a.OrderedMarshal(value)
 					require.NoError(t, err)
 
-					fixtures.JSONEqualOrderedBytes(t, test.JSONBytes(), jazon)
+					require.JSONEqOrderedBytes(t, test.JSONBytes(), jazon)
 				})
 			})
 		})

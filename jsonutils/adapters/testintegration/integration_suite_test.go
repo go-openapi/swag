@@ -230,7 +230,7 @@ func testJSONTransforms[V any, T any](test fixtures.Fixture, valueConstructor fu
 
 			switch assertAs {
 			case assertionTypeOrdered:
-				fixtures.JSONEqualOrderedBytes(t, test.JSONBytes(), jazon)
+				require.JSONEqOrderedBytes(t, test.JSONBytes(), jazon)
 			case assertionTypeUnordered:
 				require.JSONEqBytes(t, test.JSONBytes(), jazon)
 			}
@@ -253,7 +253,7 @@ func testJSONTransforms[V any, T any](test fixtures.Fixture, valueConstructor fu
 
 				switch assertAs {
 				case assertionTypeOrdered:
-					fixtures.JSONEqualOrderedBytes(t, test.JSONBytes(), jazon)
+					require.JSONEqOrderedBytes(t, test.JSONBytes(), jazon)
 				case assertionTypeUnordered:
 					require.JSONEqBytes(t, test.JSONBytes(), jazon)
 				}

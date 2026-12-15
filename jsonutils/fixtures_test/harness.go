@@ -4,20 +4,15 @@
 package fixtures
 
 import (
-	"bytes"
 	"embed"
-	"encoding/json"
-	"errors"
-	"io"
 	"io/fs"
 	"iter"
 	"path/filepath"
 	"regexp"
 	"testing"
 
-	_ "github.com/go-openapi/testify/enable/yaml/v2" // enable yaml in testify
+	yaml "github.com/go-openapi/go-yaml"
 	"github.com/go-openapi/testify/v2/require"
-	yaml "go.yaml.in/yaml/v3"
 )
 
 // embedded test files
@@ -187,111 +182,4 @@ func loadFixture(fsys fs.FS, pth string) ([]byte, error) {
 	pth = filepath.ToSlash(pth) // "/" even on windows
 
 	return fs.ReadFile(fsys, pth)
-}
-
-// JSONEqualOrdered is a replacement for [require.JSONEq] that checks further that
-// two JSONs are exactly equal, with only the following tolerated differences:
-//
-//   - non-significant white space
-//   - numerical encoding (e.g. 0.01 <=> 1e-2)
-//   - unicode encoding (e.g. explicitly escaped unicode sequences <=> unicode rune)
-func JSONEqualOrdered(t testing.TB, expected, actual string) {
-	t.Helper()
-
-	JSONEqualOrderedBytes(t, []byte(expected), []byte(actual))
-}
-
-// JSONEqualOrderedBytes is a replacement for [require.JSONEqBytes] that checks further that
-// two JSONs are exactly equal. See [JSONEqualOrdered].
-func JSONEqualOrderedBytes(t testing.TB, expected, actual []byte) {
-	t.Helper()
-
-	bufExpected := bytes.NewBuffer(expected)
-	decExpected := json.NewDecoder(bufExpected)
-	expectedTokens := make([]json.Token, 0)
-
-	bufActual := bytes.NewBuffer(actual)
-	decActual := json.NewDecoder(bufActual)
-
-	for {
-		tok, err := decExpected.Token()
-		if err != nil {
-			if errors.Is(err, io.EOF) {
-				break
-			}
-			require.NoError(t, err)
-			return
-		}
-
-		expectedTokens = append(expectedTokens, tok)
-	}
-
-	count := 0
-	for {
-		tok, err := decActual.Token()
-		if err != nil {
-			if errors.Is(err, io.EOF) {
-				break
-			}
-			require.NoError(t, err)
-			return
-		}
-		require.LessT(t, count, len(expectedTokens))
-		require.Equalf(t, expectedTokens[count], tok, "json token differs: %d", count)
-		count++
-	}
-}
-
-var (
-	rexStripIndent        = regexp.MustCompile(`(?m)^\s+|^-{3}$`)
-	rexStripComment       = regexp.MustCompile(`(?m)\s*#.+$`)
-	rexStripInlineComment = regexp.MustCompile(`(?m)(.+?)\s+#.+$`)
-	rexStripEmpty         = regexp.MustCompile(`(?m)^\s*$`)
-)
-
-// YAMLEqualOrdered is a replacement for [require.YAMLEq] that checks further that
-// two YAML are exactly equal, with only the following tolerated differences:
-//
-//   - non-significant white space
-//   - comments
-//
-// Otherwise, the representation of arrays, null values and objects must match exactly, e.g
-// this checks tells us that:
-//
-//	a: [1,2,3]
-//
-// differs from:
-//
-//	a:
-//	  - 1
-//	  - 2
-//	  - 3
-//
-// even though we know that they have equivalent semantics.
-//
-// NOTE: at this moment, this check does not support anchors.
-func YAMLEqualOrdered(t testing.TB, expected, actual string) {
-	t.Helper()
-
-	YAMLEqualOrderedBytes(t, []byte(expected), []byte(actual))
-}
-
-func YAMLEqualOrderedBytes(t testing.TB, expected, actual []byte) {
-	t.Helper()
-
-	// TODO: add YAMLEqBytes to testify
-	require.YAMLEqT(t, string(expected), string(actual)) // necessary but not sufficient condition
-
-	// strip all indentation and comments (anchors not supported)
-	strippedExpected := rexStripIndent.ReplaceAll(expected, []byte(""))
-	strippedExpected = rexStripComment.ReplaceAll(strippedExpected, []byte(""))
-	strippedExpected = rexStripInlineComment.ReplaceAll(strippedExpected, []byte("$1"))
-	strippedExpected = rexStripEmpty.ReplaceAll(strippedExpected, []byte(""))
-
-	strippedActual := rexStripIndent.ReplaceAll(expected, []byte(""))
-	strippedActual = rexStripComment.ReplaceAll(strippedActual, []byte(""))
-	strippedActual = rexStripInlineComment.ReplaceAll(strippedActual, []byte("$1"))
-	strippedActual = rexStripEmpty.ReplaceAll(strippedActual, []byte(""))
-
-	require.Equal(t, strippedExpected, strippedActual)
 }
