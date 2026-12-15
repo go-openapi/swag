@@ -32,6 +32,11 @@ You may also use it standalone for your projects.
 
 ## Announcements
 
+* **2026-12-15** : `yamlutils.BytesToYAMLDoc` and `yamlutils.YAMLToJSON` are deprecated
+  and will become a noop in forthcoming releases.
+  Use `yamlutils.BytesToJSON` instead, which is faster and leaner. It converts directly YAML bytes to JSON without an
+  intermediate representation. It supports options for different YAML flavors.
+
 * **2026-12-6** : the `mangling` module is now frozen. A new API for mangling strings is
   now available at [`codegen/mangling`][mangling-url]. `go-swagger` and `codescan` have now switched
   to the new mangler (`go-swagger` still offers backward-compatible calls to `go-openapi/swag/mangling`.
