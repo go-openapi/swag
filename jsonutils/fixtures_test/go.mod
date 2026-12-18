@@ -7,8 +7,8 @@ require (
 
 require (
 	github.com/go-openapi/core/json v0.0.5 // indirect
-	github.com/go-openapi/swag/conv v0.30.1 // indirect
-	github.com/go-openapi/swag/pools v0.30.1 // indirect
+	github.com/go-openapi/swag/conv v0.31.0 // indirect
+	github.com/go-openapi/swag/pools v0.31.0 // indirect
 )
 
 replace (
