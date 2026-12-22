@@ -1,7 +1,7 @@
 module github.com/go-openapi/swag/jsonutils/fixtures_test
 
 require (
-	github.com/go-openapi/go-yaml v0.0.6
+	github.com/go-openapi/go-yaml v0.0.7
 	github.com/go-openapi/testify/v2 v2.9.0
 )
 
