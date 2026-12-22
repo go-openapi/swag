@@ -11,7 +11,7 @@ require (
 
 require (
 	github.com/go-openapi/core/json v0.0.5 // indirect
-	github.com/go-openapi/go-yaml v0.0.6 // indirect
+	github.com/go-openapi/go-yaml v0.0.7 // indirect
 	github.com/go-openapi/swag/conv v0.31.0 // indirect
 	github.com/josharian/intern v1.0.0 // indirect
 )
