@@ -14,6 +14,55 @@ import (
 	"github.com/go-openapi/testify/v2/require"
 )
 
+func TestBytesToJSON(t *testing.T) {
+	for tc := range convertCases() {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := BytesToJSON([]byte(tc.src), tc.opts...)
+			if tc.want == "" {
+				require.ErrorIs(t, err, ErrYAML)
+				assert.Nil(t, got)
+
+				return
+			}
+			require.NoError(t, err)
+			// compare text: the order of keys and the digits of numbers matter
+			assert.Equal(t, tc.want, string(got))
+		})
+	}
+}
+
+func TestConversionError(t *testing.T) {
+	_, err := BytesToJSON([]byte("password: s3cr3t\nb: 1\nb: 2\n"))
+
+	require.ErrorIs(t, err, ErrYAML)
+	require.ErrorIs(t, err, yamlerrors.ErrDuplicateKey)
+	assert.Contains(t, err.Error(), "[3:1]", "the error should give the position")
+	assert.NotContains(t, err.Error(), "s3cr3t", "the error should not quote the lines of the document")
+	assert.NotContains(t, err.Error(), "\n")
+}
+
+func FuzzBytesToJSON(f *testing.F) {
+	for tc := range convertCases() {
+		f.Add([]byte(tc.src))
+	}
+	for _, fixture := range [][]byte{fixtureSpecTags, fixture2224, fixtureWithQuotedYKey, fixtureWithYKey} {
+		f.Add(fixture)
+	}
+
+	f.Fuzz(func(t *testing.T, data []byte) {
+		for _, opts := range [][]Option{nil, {WithAllowDuplicateKeys()}, {WithStrict()}, {WithYAML11()}} {
+			out, err := BytesToJSON(data, opts...)
+			if err != nil {
+				require.ErrorIs(t, err, ErrYAML)
+
+				continue
+			}
+			require.True(t, json.Valid(out), "invalid JSON: %q", out)
+			require.Equal(t, byte('{'), out[0])
+		}
+	})
+}
+
 // convertCase holds a document and the JSON it converts to. An empty want stands for an error.
 type convertCase struct {
 	name string
@@ -88,66 +137,5 @@ func convertCases() iter.Seq[convertCase] {
 		{name: "array document", src: "- a\n"},
 		{name: "scalar document", src: "a\n"},
 		{name: "not YAML", src: "name:\tgreetings: hello\n"},
-	})
-}
-
-func TestBytesToJSON(t *testing.T) {
-	for tc := range convertCases() {
-		t.Run(tc.name, func(t *testing.T) {
-			got, err := BytesToJSON([]byte(tc.src), tc.opts...)
-			if tc.want == "" {
-				require.ErrorIs(t, err, ErrYAML)
-				assert.Nil(t, got)
-
-				return
-			}
-			require.NoError(t, err)
-			// compare text: the order of keys and the digits of numbers matter
-			assert.Equal(t, tc.want, string(got))
-		})
-	}
-}
-
-func TestConversionError(t *testing.T) {
-	_, err := BytesToJSON([]byte("password: s3cr3t\nb: 1\nb: 2\n"))
-
-	require.ErrorIs(t, err, ErrYAML)
-	require.ErrorIs(t, err, yamlerrors.ErrDuplicateKey)
-	assert.Contains(t, err.Error(), "[3:1]", "the error should give the position")
-	assert.NotContains(t, err.Error(), "s3cr3t", "the error should not quote the lines of the document")
-	assert.NotContains(t, err.Error(), "\n")
-}
-
-func TestYAMLDocConvertsLikeBytesToJSON(t *testing.T) {
-	want, err := BytesToJSON(fixture2224)
-	require.NoError(t, err)
-
-	doc, err := BytesToYAMLDoc(fixture2224)
-	require.NoError(t, err)
-	got, err := YAMLToJSON(doc)
-	require.NoError(t, err)
-
-	assert.Equal(t, string(want), string(got))
-}
-
-func FuzzBytesToJSON(f *testing.F) {
-	for tc := range convertCases() {
-		f.Add([]byte(tc.src))
-	}
-	for _, fixture := range [][]byte{fixtureSpecTags, fixture2224, fixtureWithQuotedYKey, fixtureWithYKey} {
-		f.Add(fixture)
-	}
-
-	f.Fuzz(func(t *testing.T, data []byte) {
-		for _, opts := range [][]Option{nil, {WithAllowDuplicateKeys()}, {WithStrict()}, {WithYAML11()}} {
-			out, err := BytesToJSON(data, opts...)
-			if err != nil {
-				require.ErrorIs(t, err, ErrYAML)
-
-				continue
-			}
-			require.True(t, json.Valid(out), "invalid JSON: %q", out)
-			require.Equal(t, byte('{'), out[0])
-		}
 	})
 }

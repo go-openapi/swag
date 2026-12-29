@@ -13,26 +13,36 @@ import (
 //
 // Deprecated: use [jsonutils.JSONMapSlice] instead,
 // or [github.com/go-openapi/go-yaml/codec.MapSlice] if you marshal YAML.
+//
+//go:fix inline
 type JSONMapSlice = jsonutils.JSONMapSlice
 
 // JSONMapItem represents a JSON object, with the order of keys maintained
 //
 // Deprecated: use [jsonutils.JSONMapItem] instead.
+//
+//go:fix inline
 type JSONMapItem = jsonutils.JSONMapItem
 
 // WriteJSON writes json data.
 //
 // Deprecated: use [jsonutils.WriteJSON] instead.
+//
+//go:fix inline
 func WriteJSON(data any) ([]byte, error) { return jsonutils.WriteJSON(data) }
 
 // ReadJSON reads json data.
 //
 // Deprecated: use [jsonutils.ReadJSON] instead.
+//
+//go:fix inline
 func ReadJSON(data []byte, value any) error { return jsonutils.ReadJSON(data, value) }
 
 // DynamicJSONToStruct converts an untyped JSON structure into a target data type.
 //
 // Deprecated: use [jsonutils.FromDynamicJSON] instead.
+//
+//go:fix inline
 func DynamicJSONToStruct(data any, target any) error {
 	return jsonutils.FromDynamicJSON(data, target)
 }
@@ -40,6 +50,8 @@ func DynamicJSONToStruct(data any, target any) error {
 // ConcatJSON concatenates multiple JSON objects efficiently.
 //
 // Deprecated: use [jsonutils.ConcatJSON] instead.
+//
+//go:fix inline
 func ConcatJSON(blobs ...[]byte) []byte { return jsonutils.ConcatJSON(blobs...) }
 
 // ToDynamicJSON turns a go value into a properly JSON untyped structure.
@@ -47,9 +59,11 @@ func ConcatJSON(blobs ...[]byte) []byte { return jsonutils.ConcatJSON(blobs...) 
 // It is the same as [FromDynamicJSON], but doesn't check for errors.
 //
 // Deprecated: this function is a misnomer and is unsafe. Use [jsonutils.FromDynamicJSON] instead.
+//
+//go:fix inline
 func ToDynamicJSON(value any) any {
 	var res any
-	if err := FromDynamicJSON(value, &res); err != nil {
+	if err := jsonutils.FromDynamicJSON(value, &res); err != nil {
 		log.Println(err)
 	}
 
@@ -63,4 +77,6 @@ func ToDynamicJSON(value any) any {
 // scalar values are any.
 //
 // Deprecated: use [jsonutils.FromDynamicJSON] instead.
+//
+//go:fix inline
 func FromDynamicJSON(data, target any) error { return jsonutils.FromDynamicJSON(data, target) }

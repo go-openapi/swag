@@ -8,4 +8,6 @@ import "github.com/go-openapi/swag/cmdutils"
 // CommandLineOptionsGroup represents a group of user-defined command line options.
 //
 // Deprecated: use [cmdutils.CommandLineOptionsGroup] instead.
+//
+//go:fix inline
 type CommandLineOptionsGroup = cmdutils.CommandLineOptionsGroup

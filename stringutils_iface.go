@@ -8,6 +8,8 @@ import "github.com/go-openapi/swag/stringutils"
 // ContainsStrings searches a slice of strings for a case-sensitive match.
 //
 // Deprecated: use [slices.Contains] or [stringutils.ContainsStrings] instead.
+//
+//go:fix inline
 func ContainsStrings(coll []string, item string) bool {
 	return stringutils.ContainsStrings(coll, item)
 }
@@ -15,6 +17,8 @@ func ContainsStrings(coll []string, item string) bool {
 // ContainsStringsCI searches a slice of strings for a case-insensitive match.
 //
 // Deprecated: use [stringutils.ContainsStringsCI] instead.
+//
+//go:fix inline
 func ContainsStringsCI(coll []string, item string) bool {
 	return stringutils.ContainsStringsCI(coll, item)
 }
@@ -22,6 +26,8 @@ func ContainsStringsCI(coll []string, item string) bool {
 // JoinByFormat joins a string array by a known format (e.g. swagger's collectionFormat attribute).
 //
 // Deprecated: use [stringutils.JoinByFormat] instead.
+//
+//go:fix inline
 func JoinByFormat(data []string, format string) []string {
 	return stringutils.JoinByFormat(data, format)
 }
@@ -29,6 +35,8 @@ func JoinByFormat(data []string, format string) []string {
 // SplitByFormat splits a string by a known format.
 //
 // Deprecated: use [stringutils.SplitByFormat] instead.
+//
+//go:fix inline
 func SplitByFormat(data, format string) []string {
 	return stringutils.SplitByFormat(data, format)
 }

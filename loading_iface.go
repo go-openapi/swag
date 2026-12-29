@@ -37,6 +37,8 @@ var (
 // LoadFromFileOrHTTP loads the bytes from a file or a remote http server based on the provided path.
 //
 // Deprecated: use [loading.LoadFromFileOrHTTP] instead.
+//
+//go:fix inline
 func LoadFromFileOrHTTP(pth string, opts ...loading.Option) ([]byte, error) {
 	return loading.LoadFromFileOrHTTP(pth, loadingOptionsWithDefaults(opts)...)
 }
@@ -45,15 +47,19 @@ func LoadFromFileOrHTTP(pth string, opts ...loading.Option) ([]byte, error) {
 // timeout arg allows for per request overriding of the request timeout.
 //
 // Deprecated: use [loading.LoadFileOrHTTP] with the [loading.WithTimeout] option instead.
+//
+//go:fix inline
 func LoadFromFileOrHTTPWithTimeout(pth string, timeout time.Duration, opts ...loading.Option) ([]byte, error) {
 	opts = append(opts, loading.WithTimeout(timeout))
 
-	return LoadFromFileOrHTTP(pth, opts...)
+	return loading.LoadFromFileOrHTTP(pth, loadingOptionsWithDefaults(opts)...)
 }
 
 // LoadStrategy returns a loader function for a given path or URL.
 //
 // Deprecated: use [loading.LoadStrategy] instead.
+//
+//go:fix inline
 func LoadStrategy(pth string, local, remote func(string) ([]byte, error), opts ...loading.Option) func(string) ([]byte, error) {
 	return loading.LoadStrategy(pth, local, remote, loadingOptionsWithDefaults(opts)...)
 }
@@ -61,20 +67,26 @@ func LoadStrategy(pth string, local, remote func(string) ([]byte, error), opts .
 // YAMLMatcher matches yaml for a file loader.
 //
 // Deprecated: use [loading.YAMLMatcher] instead.
+//
+//go:fix inline
 func YAMLMatcher(path string) bool { return loading.YAMLMatcher(path) }
 
 // YAMLDoc loads a yaml document from either http or a file and converts it to json.
 //
 // Deprecated: use [loading.YAMLDoc] instead.
+//
+//go:fix inline
 func YAMLDoc(path string) (json.RawMessage, error) {
 	return loading.YAMLDoc(path)
 }
 
 // YAMLData loads a yaml document from either http or a file.
 //
-// Deprecated: use [loading.YAMLData] instead.
+// Deprecated: use [loading.YAMLDoc] instead.
+//
+//go:fix inline
 func YAMLData(path string) (any, error) {
-	return loading.YAMLData(path)
+	return loading.YAMLDoc(path)
 }
 
 // loadingOptionsWithDefaults bridges deprecated default settings that use package-level variables,

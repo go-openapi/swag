@@ -32,6 +32,11 @@ You may also use it standalone for your projects.
 
 ## Announcements
 
+* **2026-12-29** : breaking
+  * `yamlutils.BytesToYAMLDoc` and `yamlutils.YAMLToJSON` are removed.
+  * `loading.YAMLData` will now always return an error (will be removed soon).
+  * `swag.BytesToYAMLDoc` and `swag.YAMLToJSON` become no-op.
+
 * **2026-12-15** : `yamlutils.BytesToYAMLDoc` and `yamlutils.YAMLToJSON` are deprecated
   and will become a noop in forthcoming releases.
   Use `yamlutils.BytesToJSON` instead, which is faster and leaner. It converts directly YAML bytes to JSON without an
