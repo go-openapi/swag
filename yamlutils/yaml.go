@@ -8,7 +8,6 @@ import (
 	"fmt"
 
 	"github.com/go-openapi/go-yaml/codec"
-	"github.com/go-openapi/swag/yamlutils/internal/legacy"
 )
 
 // BytesToJSON converts a YAML document to the JSON that holds the same values, in the same order.
@@ -21,9 +20,9 @@ import (
 //
 // It is as lenient as go.yaml.in/yaml/v3 on two other points:
 //
-//   - a "<<" key merges the mappings it names: use [WithoutMergeKeys] to keep it as an ordinary key;
-//   - a quoted string or a flow collection may continue on a line that is not indented: use [WithStrictIndent] to
-//     reject it.
+//   - a "<<" key merges mappings: use [WithoutMergeKeys] to keep it as an ordinary key (strict YAML 1.2);
+//   - a quoted string or a flow collection may continue on a line that is not indented:
+//     use [WithStrictIndent] to reject it.
 //
 // Use [WithStrict] to reject both, and [WithYAML11] to read "yes" as true and "010" as 8.
 //
@@ -44,39 +43,4 @@ func BytesToJSON(data []byte, opts ...Option) (json.RawMessage, error) {
 	}
 
 	return out, nil
-}
-
-// BytesToYAMLDoc converts a byte slice into a YAML document.
-//
-// This function only supports root documents that are objects.
-//
-// The document is a [json.RawMessage] with the JSON that [BytesToJSON] returns, and no longer a pointer to a yaml.Node.
-// Pass it to [YAMLToJSON], or assert its type to pass it to [json.Unmarshal].
-//
-// BytesToYAMLDoc returns the conversion errors that [YAMLToJSON] used to return.
-//
-// Deprecated: use [BytesToJSON] instead, which converts the document in one call.
-func BytesToYAMLDoc(data []byte) (any, error) {
-	doc, err := BytesToJSON(data)
-	if err != nil {
-		return nil, err
-	}
-
-	return doc, nil
-}
-
-// YAMLToJSON converts a YAML document into JSON bytes.
-//
-// The document comes from [BytesToYAMLDoc], and is returned as is.
-//
-// YAMLToJSON still converts a yaml.Node of go.yaml.in/yaml/v3, and Go maps and slices.
-// It will become a no-op in a forthcoming release, and no longer convert these.
-//
-// Deprecated: use [BytesToJSON] instead, which converts the document in one call.
-func YAMLToJSON(value any) (json.RawMessage, error) {
-	if doc, isJSON := value.(json.RawMessage); isJSON {
-		return doc, nil
-	}
-
-	return legacy.YAMLToJSON(value)
 }

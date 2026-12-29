@@ -35,16 +35,11 @@ func YAMLDoc(path string, opts ...Option) (json.RawMessage, error) {
 	return yamlutils.BytesToJSON(data, o.yamlOptions...)
 }
 
-// YAMLData loads a yaml document from either http or a file.
-//
-// The document is meant for yamlutils.YAMLToJSON. It holds the JSON that [YAMLDoc] returns.
+// YAMLData used to load a yaml document from either http or a file.
 //
 // Deprecated: use [YAMLDoc] instead.
+//
+//go:fix inline
 func YAMLData(path string, opts ...Option) (any, error) {
-	doc, err := YAMLDoc(path, opts...)
-	if err != nil {
-		return nil, err
-	}
-
-	return doc, nil
+	return YAMLDoc(path, opts...)
 }

@@ -130,7 +130,7 @@ func TestLoadFromHTTP(t *testing.T) {
 }
 
 func TestYAMLDoc(t *testing.T) {
-	t.Run("deprecated loading YAML functions should work", func(t *testing.T) {
+	t.Run("with served YAML doc", func(t *testing.T) {
 		require.TrueT(t, YAMLMatcher("a.yml"))
 
 		ts := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, _ *http.Request) {
@@ -140,12 +140,14 @@ func TestYAMLDoc(t *testing.T) {
 		}))
 		defer ts.Close()
 
-		b, err := YAMLDoc(ts.URL)
-		require.NoError(t, err)
-		require.NotEmpty(t, b)
+		t.Run("deprecated loading YAML functions should work", func(t *testing.T) {
+			b, err := YAMLDoc(ts.URL)
+			require.NoError(t, err)
+			require.NotEmpty(t, b)
 
-		doc, err := YAMLData(ts.URL)
-		require.NoError(t, err)
-		require.NotEmpty(t, doc)
+			doc, err := YAMLData(ts.URL)
+			require.NoError(t, err)
+			require.NotEmpty(t, doc)
+		})
 	})
 }

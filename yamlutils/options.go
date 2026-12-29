@@ -65,7 +65,7 @@ func WithoutMergeKeys() Option {
 // WithStrictIndent returns an error for a quoted string or a flow collection that continues on a line indented no
 // further than the key that holds it.
 //
-// By default, such a line is accepted, as libyaml does.
+// By default, such a line is accepted, as yaml/v3 does.
 func WithStrictIndent() Option {
 	return func(o *options) {
 		o.strictIndent = true

@@ -48,20 +48,10 @@ func TestYAMLDoc(t *testing.T) {
 
 		for _, load := range []func(string, ...Option) error{
 			func(path string, opts ...Option) error { _, err := YAMLDoc(path, opts...); return err },
-			func(path string, opts ...Option) error { _, err := YAMLData(path, opts...); return err },
 		} {
 			require.NoError(t, load("spec.yaml", filesystem, lenient))
 			require.ErrorIs(t, load("spec.yaml", filesystem), yamlutils.ErrYAML)
 		}
-	})
-
-	t.Run("should load a document for YAMLToJSON", func(t *testing.T) {
-		data, err := YAMLData("spec.yaml", WithFS(fstest.MapFS{"spec.yaml": {Data: []byte("a: 1\n")}}))
-		require.NoError(t, err)
-
-		doc, err := yamlutils.YAMLToJSON(data) //nolint:staticcheck // checks that the two deprecated functions still work together
-		require.NoError(t, err)
-		assert.JSONEq(t, `{"a":1}`, string(doc))
 	})
 
 	t.Run("should not retrieve any doc", func(t *testing.T) {

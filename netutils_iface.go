@@ -8,6 +8,8 @@ import "github.com/go-openapi/swag/netutils"
 // SplitHostPort splits a network address into a host and a port.
 //
 // Deprecated: use [netutils.SplitHostPort] instead.
+//
+//go:fix inline
 func SplitHostPort(addr string) (host string, port int, err error) {
 	return netutils.SplitHostPort(addr)
 }

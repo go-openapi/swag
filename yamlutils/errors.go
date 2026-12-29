@@ -5,11 +5,16 @@ package yamlutils
 
 import (
 	yamlerrors "github.com/go-openapi/go-yaml/errors"
-	"github.com/go-openapi/swag/yamlutils/internal/legacy"
 )
 
 // ErrYAML is an error raised by YAML utilities.
-const ErrYAML = legacy.ErrYAML
+const ErrYAML yamlError = "yaml error"
+
+type yamlError string
+
+func (e yamlError) Error() string {
+	return string(e)
+}
 
 // conversionError wraps an error from go-yaml with [ErrYAML].
 //

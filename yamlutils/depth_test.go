@@ -15,7 +15,7 @@ func TestMaxNestingDepth(t *testing.T) {
 		const depth = 10005 // the parser accepts 10000 levels
 		data := []byte("a: " + strings.Repeat("[", depth) + strings.Repeat("]", depth))
 
-		_, err := BytesToYAMLDoc(data)
+		_, err := BytesToJSON(data)
 		require.Error(t, err)
 	})
 
@@ -23,10 +23,7 @@ func TestMaxNestingDepth(t *testing.T) {
 		const depth = 200
 		data := []byte("a: " + strings.Repeat("[", depth) + strings.Repeat("]", depth))
 
-		doc, err := BytesToYAMLDoc(data)
-		require.NoError(t, err)
-
-		_, err = YAMLToJSON(doc)
+		_, err := BytesToJSON(data)
 		require.NoError(t, err)
 	})
 }

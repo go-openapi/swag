@@ -9,4 +9,6 @@ import "github.com/go-openapi/swag/typeutils"
 // This allows for safer checking of interface values.
 //
 // Deprecated: use [typeutils.IsZero] instead.
+//
+//go:fix inline
 func IsZero(data any) bool { return typeutils.IsZero(data) }

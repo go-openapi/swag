@@ -11,6 +11,8 @@ import "github.com/go-openapi/swag/mangling"
 // GoNamePrefixFunc should not be written to while concurrently using the other mangling functions of this package.
 //
 // Deprecated: use [mangling.WithGoNamePrefixFunc] instead.
+//
+//go:fix inline
 var GoNamePrefixFunc mangling.PrefixFunc
 
 // swagNameMangler is a global instance of the name mangler specifically alloted
@@ -24,6 +26,8 @@ var swagNameMangler = mangling.NewNameMangler(
 // AddInitialisms is not safe to be called concurrently.
 //
 // Deprecated: use [mangling.WithAdditionalInitialisms] instead.
+//
+//go:fix inline
 func AddInitialisms(words ...string) {
 	swagNameMangler.AddInitialisms(words...)
 }
@@ -31,39 +35,55 @@ func AddInitialisms(words ...string) {
 // Camelize a single word.
 //
 // Deprecated: use [mangling.NameMangler.Camelize] instead.
+//
+//go:fix inline
 func Camelize(word string) string { return swagNameMangler.Camelize(word) }
 
 // ToFileName lowercases and underscores a go type name.
 //
 // Deprecated: use [mangling.NameMangler.ToFileName] instead.
+//
+//go:fix inline
 func ToFileName(name string) string { return swagNameMangler.ToFileName(name) }
 
 // ToCommandName lowercases and underscores a go type name.
 //
 // Deprecated: use [mangling.NameMangler.ToCommandName] instead.
+//
+//go:fix inline
 func ToCommandName(name string) string { return swagNameMangler.ToCommandName(name) }
 
 // ToHumanNameLower represents a code name as a human series of words.
 //
 // Deprecated: use [mangling.NameMangler.ToHumanNameLower] instead.
+//
+//go:fix inline
 func ToHumanNameLower(name string) string { return swagNameMangler.ToHumanNameLower(name) }
 
 // ToHumanNameTitle represents a code name as a human series of words with the first letters titleized.
 //
 // Deprecated: use [mangling.NameMangler.ToHumanNameTitle] instead.
+//
+//go:fix inline
 func ToHumanNameTitle(name string) string { return swagNameMangler.ToHumanNameTitle(name) }
 
 // ToJSONName camel-cases a name which can be underscored or pascal-cased.
 //
 // Deprecated: use [mangling.NameMangler.ToJSONName] instead.
+//
+//go:fix inline
 func ToJSONName(name string) string { return swagNameMangler.ToJSONName(name) }
 
 // ToVarName camel-cases a name which can be underscored or pascal-cased.
 //
 // Deprecated: use [mangling.NameMangler.ToVarName] instead.
+//
+//go:fix inline
 func ToVarName(name string) string { return swagNameMangler.ToVarName(name) }
 
 // ToGoName translates a swagger name which can be underscored or camel cased to a name that golint likes.
 //
 // Deprecated: use [mangling.NameMangler.ToGoName] instead.
+//
+//go:fix inline
 func ToGoName(name string) string { return swagNameMangler.ToGoName(name) }
