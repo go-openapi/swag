@@ -109,6 +109,10 @@ func TestIsZero(t *testing.T) {
 		{&dummyZeroable{false}, false},
 		{(*dummyZeroable)(nil), true},
 		{z, true},
+		{complex64(0), true},
+		{complex64(1), false},
+		{complex128(0), true},
+		{complex(0, 1), false},
 	}
 
 	for _, it := range data {
