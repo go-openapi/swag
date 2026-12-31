@@ -12,6 +12,8 @@ import (
 // Security: by default a local path is read with no confinement, so a caller-controlled path
 // (including a "file://" URI or an absolute path) may read any file the process can access.
 // When the path may derive from untrusted input, confine local loading with [WithRoot].
+//
+// A document larger than 64 MiB fails with [ErrTooLarge]. Use [WithMaxBytes] to change this limit.
 func LoadFromFileOrHTTP(pth string, opts ...Option) ([]byte, error) {
 	data, _, err := optionsWithDefaults(opts).load(pth)
 
@@ -43,6 +45,8 @@ func LoadFromFileOrHTTP(pth string, opts ...Option) ([]byte, error) {
 //     but `file://localhost/folder/file` becomes `localhost/folder/file` on unix systems.
 //     Similarly, `file://./folder/file` yields `./folder/file`.
 //   - on windows, `file://...` can take a host so as to specify an UNC share location.
+//
+// The limit set with [WithMaxBytes] does not apply to the local and remote functions.
 //
 // Reminder about windows-specifics:
 // - `file://host/folder/file` becomes an UNC path like `\\host\folder\file` (no port specification is supported)
@@ -83,6 +87,8 @@ func LoadStrategy(pth string, local, remote func(string) ([]byte, error), opts .
 //
 // For a remote document, the timeout set with [WithTimeout] covers reading the body too.
 //
+// Read fails with [ErrTooLarge] past 64 MiB. Use [WithMaxBytes] to change this limit.
+//
 // The reader returns the document as it is stored: use [JSONReader] to get JSON from a YAML document.
 //
 // Security: see [LoadFromFileOrHTTP].
@@ -100,7 +106,13 @@ func ReaderFromFileOrHTTP(pth string, opts ...Option) (io.ReadCloser, error) {
 func (o options) open(pth string) (*resource, error) {
 	s := o.strategy(pth)
 	if s == strategyRemote {
-		return o.openRemote(pth)
+		res, err := o.openRemote(pth)
+		if err != nil {
+			return nil, err
+		}
+		res.ReadCloser = o.limitReader(res.ReadCloser)
+
+		return res, nil
 	}
 
 	name, err := s.localPath(pth)
@@ -113,14 +125,14 @@ func (o options) open(pth string) (*resource, error) {
 		return nil, err
 	}
 
-	return &resource{ReadCloser: rdr}, nil
+	return &resource{ReadCloser: o.limitReader(rdr)}, nil
 }
 
 // load reads the whole document at pth, and returns the Content-Type of a remote document.
 func (o options) load(pth string) ([]byte, string, error) {
 	s := o.strategy(pth)
 	if s == strategyRemote {
-		res, err := o.openRemote(pth)
+		res, err := o.open(pth)
 		if err != nil {
 			return nil, "", err
 		}
@@ -136,7 +148,7 @@ func (o options) load(pth string) ([]byte, string, error) {
 		return nil, "", err
 	}
 
-	data, err := o.ReadFileFunc()(name)
+	data, err := o.readLocal(name)
 
 	return data, "", err
 }
