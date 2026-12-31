@@ -5,42 +5,11 @@ package loading
 
 import (
 	"errors"
-	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
 	"runtime"
 )
-
-func (fo fileOptions) ReadFileFunc() func(string) ([]byte, error) {
-	if fo.root != "" {
-		root := fo.root
-
-		return func(name string) ([]byte, error) {
-			// os.Root only accepts paths relative to the root, but callers (and this package's
-			// own file:// handling) routinely produce absolute paths. Rebase an absolute path
-			// onto the root before handing it to os.Root.
-			rel, err := rootRelative(root, name)
-			if err != nil {
-				return nil, errors.Join(err, ErrLoader)
-			}
-
-			r, err := os.OpenRoot(root)
-			if err != nil {
-				return nil, errors.Join(err, ErrLoader)
-			}
-			defer func() { _ = r.Close() }()
-
-			return r.ReadFile(rel)
-		}
-	}
-
-	if fo.fs == nil {
-		return os.ReadFile
-	}
-
-	return fo.fs.ReadFile
-}
 
 // rootRelative expresses name as a path relative to root, so that it can be resolved by os.Root.
 //
@@ -97,8 +66,8 @@ func isASCIILetter(b byte) bool {
 	return ('a' <= b && b <= 'z') || ('A' <= b && b <= 'Z')
 }
 
-// openLocal opens a local file for streaming. name must already be normalized by [loadStrategy.localPath].
-func (fo fileOptions) openLocal(name string) (io.ReadCloser, error) {
+// openLocal opens a local file. name must already be normalized by [loadStrategy.localPath].
+func (fo fileOptions) openLocal(name string) (fs.File, error) {
 	switch fo.localStrategy() {
 	case strategyLocalRoot:
 		rel, err := rootRelative(fo.root, name)

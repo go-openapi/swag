@@ -32,6 +32,9 @@ You may also use it standalone for your projects.
 
 ## Announcements
 
+* **2026-12-31** : `loading` now rejects documents larger than 64 MiB with `loading.ErrTooLarge`.
+  Use `loading.WithMaxBytes` to change this limit, or `loading.WithMaxBytes(0)` to remove it.
+
 * **2026-12-29** : breaking
   * `yamlutils.BytesToYAMLDoc` and `yamlutils.YAMLToJSON` are removed.
   * `loading.YAMLData` will now always return an error (will be removed soon).

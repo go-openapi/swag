@@ -33,6 +33,11 @@
 // and is therefore safer than passing an [os.DirFS] to [WithFS], which does not block
 // symlink escapes.
 //
+// A document larger than 64 MiB fails with [ErrTooLarge], whether it is local or remote.
+// The limit counts the bytes of a remote document after decompression,
+// so a small gzip response can't expand without bound in memory.
+// Use [WithMaxBytes] to lower the limit for untrusted input, or to raise it for a larger document.
+//
 // Remote loading uses a standard [net/http] client.
 // By default it follows redirects and performs no destination filtering — exactly like [net/http.DefaultClient].
 //

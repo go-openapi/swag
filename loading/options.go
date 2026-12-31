@@ -33,6 +33,7 @@ type (
 		httpOptions
 		fileOptions
 
+		maxBytes    int64 // no limit when zero or negative
 		yamlOptions []yamlutils.Option
 	}
 )
@@ -154,6 +155,24 @@ func WithContentNegotiation() Option {
 	}
 }
 
+// WithMaxBytes sets the maximum size of a document, in bytes. The default is 64 MiB.
+//
+// Loading a larger document fails with [ErrTooLarge]. Zero or a negative value removes the limit.
+//
+// The limit applies to remote documents, local files and files from [WithFS].
+// For a compressed http response, it counts the bytes after decompression.
+//
+// The limit applies to each document loaded, not to the sum of the documents that a "$ref" may reach.
+// It does not apply to the JSON converted from a YAML document, which may be larger than its source.
+//
+// With [WithFS], [LoadFromFileOrHTTP], [JSONDoc] and [YAMLDoc] call ReadFile.
+// If the file system can't tell the size of the file, they check the limit after reading it.
+func WithMaxBytes(n int64) Option {
+	return func(o *options) {
+		o.maxBytes = n
+	}
+}
+
 func optionsWithDefaults(opts []Option) options {
 	const defaultTimeout = 30 * time.Second
 
@@ -163,6 +182,7 @@ func optionsWithDefaults(opts []Option) options {
 			httpTimeout: defaultTimeout,
 			client:      http.DefaultClient,
 		},
+		maxBytes: defaultMaxBytes,
 	}
 
 	for _, apply := range opts {
