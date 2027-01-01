@@ -6,7 +6,7 @@ package yamlutils
 import "github.com/go-openapi/go-yaml/parser"
 
 type (
-	// Option tells [BytesToJSON] how to read a YAML document.
+	// Option tells [BytesToJSON] and [WriteToJSON] how to read a YAML document.
 	Option func(*options)
 
 	options struct {

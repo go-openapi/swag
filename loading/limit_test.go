@@ -17,6 +17,7 @@ import (
 	"testing/fstest"
 	"testing/iotest"
 
+	"github.com/go-openapi/swag/yamlutils"
 	"github.com/go-openapi/testify/v2/assert"
 	"github.com/go-openapi/testify/v2/require"
 )
@@ -42,6 +43,13 @@ func readStream(open func(string, ...Option) (io.ReadCloser, error)) func(string
 	}
 }
 
+func writeBytes(pth string, opts ...Option) ([]byte, error) {
+	var out bytes.Buffer
+	err := WriteJSON(&out, pth, opts...)
+
+	return out.Bytes(), err
+}
+
 func TestWithMaxBytes(t *testing.T) {
 	const name = "doc.json"
 	doc := []byte(`{"swagger":"2.0"}`)
@@ -61,6 +69,7 @@ func TestWithMaxBytes(t *testing.T) {
 		"YAMLDoc":              func(p string, o ...Option) ([]byte, error) { return YAMLDoc(p, o...) },
 		"ReaderFromFileOrHTTP": readStream(ReaderFromFileOrHTTP),
 		"JSONReader":           readStream(JSONReader),
+		"WriteJSON":            writeBytes,
 	}
 
 	sources := map[string]struct {
@@ -78,7 +87,7 @@ func TestWithMaxBytes(t *testing.T) {
 
 	for sourceName, source := range sources {
 		for loaderName, load := range loaders {
-			if source.wholeOnly && strings.Contains(loaderName, "Reader") {
+			if source.wholeOnly && (strings.Contains(loaderName, "Reader") || loaderName == "WriteJSON") {
 				continue
 			}
 
@@ -110,6 +119,10 @@ func TestWithMaxBytes(t *testing.T) {
 
 		_, err := JSONReader(srv.URL+"/doc.yaml", WithMaxBytes(10))
 		require.ErrorIs(t, err, ErrTooLarge)
+
+		_, err = writeBytes(srv.URL+"/doc.yaml", WithMaxBytes(10))
+		require.ErrorIs(t, err, ErrTooLarge)
+		require.NotErrorIs(t, err, yamlutils.ErrYAML)
 	})
 }
 

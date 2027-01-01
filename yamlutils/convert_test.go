@@ -4,6 +4,7 @@
 package yamlutils
 
 import (
+	"bytes"
 	"encoding/json"
 	"iter"
 	"slices"
@@ -58,7 +59,12 @@ func FuzzBytesToJSON(f *testing.F) {
 				continue
 			}
 			require.True(t, json.Valid(out), "invalid JSON: %q", out)
-			require.Equal(t, byte('{'), out[0])
+
+			var written bytes.Buffer
+			if err := WriteToJSON(&written, bytes.NewReader(data), opts...); err != nil {
+				require.ErrorIs(t, err, yamlerrors.ErrMultipleDocuments)
+			}
+			require.Equal(t, string(out), written.String())
 		}
 	})
 }
@@ -132,10 +138,10 @@ func convertCases() iter.Seq[convertCase] {
 		// documents
 		{name: "first of several documents", src: "a: 1\n---\nb: 2\n", want: `{"a":1}`},
 		{name: "invalid second document", src: "a: 1\n---\nb: [\n"},
-		{name: "empty", src: ""},
-		{name: "null document", src: "null\n"},
-		{name: "array document", src: "- a\n"},
-		{name: "scalar document", src: "a\n"},
+		{name: "empty", src: "", want: `null`},
+		{name: "null document", src: "null\n", want: `null`},
+		{name: "array document", src: "- a\n", want: `["a"]`},
+		{name: "scalar document", src: "a\n", want: `"a"`},
 		{name: "not YAML", src: "name:\tgreetings: hello\n"},
 	})
 }

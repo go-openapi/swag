@@ -5,6 +5,8 @@ package yamlutils_test
 
 import (
 	"fmt"
+	"os"
+	"strings"
 
 	"github.com/go-openapi/swag/yamlutils"
 )
@@ -32,4 +34,13 @@ pet:
 	// Output:
 	// {"defaults":{"type":"object","required":["id"]},"pet":{"maximum":18446744073709551615,"type":"object","required":["id"]}}
 	// [2:1] mapping key "a" already defined at [1:1]: yaml error
+}
+
+func ExampleWriteToJSON() {
+	err := yamlutils.WriteToJSON(os.Stdout, strings.NewReader("name: petstore\ntags: [pets, store]\n"))
+	if err != nil {
+		panic(err)
+	}
+
+	// Output: {"name":"petstore","tags":["pets","store"]}
 }
