@@ -1,9 +1,9 @@
 module github.com/go-openapi/swag/jsonutils/adapters/testintegration
 
 require (
-	github.com/go-openapi/swag/jsonutils v0.32.0
-	github.com/go-openapi/swag/jsonutils/adapters/easyjson v0.32.0
-	github.com/go-openapi/swag/jsonutils/fixtures_test v0.32.0
+	github.com/go-openapi/swag/jsonutils v0.33.0
+	github.com/go-openapi/swag/jsonutils/adapters/easyjson v0.33.0
+	github.com/go-openapi/swag/jsonutils/fixtures_test v0.33.0
 	github.com/go-openapi/testify/v2 v2.9.1
 	github.com/mailru/easyjson v0.9.2
 )
@@ -11,9 +11,9 @@ require (
 require (
 	github.com/go-openapi/core/json v0.0.6 // indirect
 	github.com/go-openapi/go-yaml v0.2.0 // indirect
-	github.com/go-openapi/swag/conv v0.32.0 // indirect
-	github.com/go-openapi/swag/pools v0.32.0 // indirect
-	github.com/go-openapi/swag/typeutils v0.32.0 // indirect
+	github.com/go-openapi/swag/conv v0.33.0 // indirect
+	github.com/go-openapi/swag/pools v0.33.0 // indirect
+	github.com/go-openapi/swag/typeutils v0.33.0 // indirect
 	github.com/josharian/intern v1.0.0 // indirect
 )
 
