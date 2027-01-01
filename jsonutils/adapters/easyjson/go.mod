@@ -10,8 +10,8 @@ require (
 )
 
 require (
-	github.com/go-openapi/core/json v0.0.5 // indirect
-	github.com/go-openapi/go-yaml v0.1.0 // indirect
+	github.com/go-openapi/core/json v0.0.6 // indirect
+	github.com/go-openapi/go-yaml v0.2.0 // indirect
 	github.com/go-openapi/swag/conv v0.32.0 // indirect
 	github.com/josharian/intern v1.0.0 // indirect
 )

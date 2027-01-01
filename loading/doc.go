@@ -8,7 +8,8 @@
 // [LoadFromFileOrHTTP] reads a whole document in memory. [ReaderFromFileOrHTTP] opens it as a
 // stream instead, e.g. for a [encoding/json.Decoder].
 //
-// [JSONDoc] and [YAMLDoc] load a document as JSON, converting YAML. [JSONReader] does the same as a stream.
+// [JSONDoc] and [YAMLDoc] load a document as JSON, converting YAML. [JSONReader] does the same as a stream,
+// and [WriteJSON] writes the JSON to an [io.Writer].
 //
 // # Chains of loaders
 //

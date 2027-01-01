@@ -5,15 +5,16 @@ package yamlutils
 
 import (
 	"encoding/json"
-	"fmt"
+	"errors"
+	"io"
 
 	"github.com/go-openapi/go-yaml/codec"
 )
 
 // BytesToJSON converts a YAML document to the JSON that holds the same values, in the same order.
 //
-// The root of the document must be an object. For a stream of several documents, BytesToJSON converts the first,
-// and returns an error if another one is not valid YAML.
+// Any document converts, whatever its root: most plain text is a YAML string, and an empty document gives null.
+// For a stream of several documents, BytesToJSON converts the first, and returns an error if another one is not valid YAML.
 //
 // By default, BytesToJSON reads YAML 1.2. It returns an error for a mapping that repeats a key:
 // use [WithAllowDuplicateKeys] to keep the first value.
@@ -38,9 +39,63 @@ func BytesToJSON(data []byte, opts ...Option) (json.RawMessage, error) {
 	if err != nil {
 		return nil, conversionError{err: err}
 	}
-	if len(out) == 0 || out[0] != '{' {
-		return nil, fmt.Errorf("only YAML documents that are objects are supported: %w", ErrYAML)
-	}
 
 	return out, nil
+}
+
+// WriteToJSON converts the first YAML document read from r to JSON, and writes it to w.
+//
+// It reads YAML and writes JSON as [BytesToJSON] does, with the same options. It does not hold the JSON in memory,
+// but holds the YAML document whole while it reads it.
+//
+// When r holds another document, WriteToJSON writes the first one whole, then returns an error that wraps
+// [github.com/go-openapi/go-yaml/errors.ErrMultipleDocuments]. It does not check that the other document is valid.
+//
+// An error of r or w is returned as it is. The other errors wrap [ErrYAML], and quote no line of the document.
+// After an error other than ErrMultipleDocuments, w may hold a part of the JSON.
+func WriteToJSON(w io.Writer, r io.Reader, opts ...Option) error {
+	src, dst := &reader{Reader: r}, &writer{Writer: w}
+	err := codec.WriteToJSON(dst, src, parserOptions(opts)...)
+	switch {
+	case err == nil:
+		return nil
+	case src.err != nil:
+		return src.err
+	case dst.err != nil:
+		return dst.err
+	default:
+		return conversionError{err: err}
+	}
+}
+
+// reader keeps the error that stopped the reader, to tell it from a fault of the document.
+type reader struct {
+	io.Reader
+
+	err error
+}
+
+func (r *reader) Read(p []byte) (int, error) {
+	n, err := r.Reader.Read(p)
+	if err != nil && !errors.Is(err, io.EOF) {
+		r.err = err
+	}
+
+	return n, err
+}
+
+// writer keeps the error that stopped the writer, to tell it from a fault of the document.
+type writer struct {
+	io.Writer
+
+	err error
+}
+
+func (w *writer) Write(p []byte) (int, error) {
+	n, err := w.Writer.Write(p)
+	if err != nil {
+		w.err = err
+	}
+
+	return n, err
 }

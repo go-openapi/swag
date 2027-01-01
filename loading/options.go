@@ -143,10 +143,10 @@ func WithYAMLOptions(opts ...yamlutils.Option) Option {
 // Content-Type header of the response. The file extension of the URL path is only used when the
 // response has no Content-Type, or a generic one such as "text/plain" or "application/octet-stream".
 //
-// This option changes [JSONDoc], [YAMLDoc] and [JSONReader]: they all return JSON, converting
+// This option changes [JSONDoc], [YAMLDoc], [JSONReader] and [WriteJSON]: they all produce JSON, converting
 // the document when it turns out to be YAML, whatever the loader called.
 // When neither the header nor the extension tell the format, each loader falls back on its own
-// format: JSON for [JSONDoc] and [JSONReader], YAML for [YAMLDoc].
+// format: JSON for [JSONDoc], [JSONReader] and [WriteJSON], YAML for [YAMLDoc].
 //
 // Without this option, the format comes from the file extension only, and local files always do so.
 func WithContentNegotiation() Option {
