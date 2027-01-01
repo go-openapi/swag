@@ -4,11 +4,11 @@
 
 | Total Contributors | Total Contributions |
 | --- | --- |
-| 24  | 274  |
+| 25  | 290  |
 
 | Username | All Time Contribution Count | All Commits |
 | --- | --- | --- |
-| @fredbi | 144 | <https://github.com/go-openapi/swag/commits?author=fredbi> |
+| @fredbi | 159 | <https://github.com/go-openapi/swag/commits?author=fredbi> |
 | @casualjim | 98 | <https://github.com/go-openapi/swag/commits?author=casualjim> |
 | @alexandear | 4 | <https://github.com/go-openapi/swag/commits?author=alexandear> |
 | @orisano | 3 | <https://github.com/go-openapi/swag/commits?author=orisano> |
@@ -19,6 +19,7 @@
 | @michaelbowler-form3 | 2 | <https://github.com/go-openapi/swag/commits?author=michaelbowler-form3> |
 | @ujjwalsh | 1 | <https://github.com/go-openapi/swag/commits?author=ujjwalsh> |
 | @griffin-stewie | 1 | <https://github.com/go-openapi/swag/commits?author=griffin-stewie> |
+| @baimocn | 1 | <https://github.com/go-openapi/swag/commits?author=baimocn> |
 | @POD666 | 1 | <https://github.com/go-openapi/swag/commits?author=POD666> |
 | @pytlesk4 | 1 | <https://github.com/go-openapi/swag/commits?author=pytlesk4> |
 | @shirou | 1 | <https://github.com/go-openapi/swag/commits?author=shirou> |
