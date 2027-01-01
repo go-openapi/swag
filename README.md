@@ -146,9 +146,9 @@ For more details, you may also look at our
 
 All kinds of contributions are welcome.
 
-This repo is a go mono-repo. See [docs](docs/MAINTAINERS.md).
+This repo is a go mono-repo. See [docs][maintainers-doc-site].
 
-More general guidelines are available [here](.github/CONTRIBUTING.md).
+More general guidelines are available [here][contributing-doc-site].
 
 ## Roadmap
 

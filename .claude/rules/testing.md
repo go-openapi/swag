@@ -26,16 +26,19 @@ go test ./conv/...
 Note: in mono-repos, plain `go test ./...` only tests the root module.
 The `work` pattern expands to all modules listed in `go.work`.
 
-CI runs tests on `{ubuntu, macos, windows} x {stable, oldstable}` with `-race` via `gotestsum`.
+`go.work` is not committed. If it is missing, run `cp recommended.go.work.txt go.work` first:
+without it, `go test work ./...` tests only the root module and still succeeds.
+
+CI runs tests on `{ubuntu, windows} x {stable, oldstable}` with `-race` via `gotestsum`.
 
 ## Fuzz tests
 
 ```sh
-# List all fuzz targets
+# List all fuzz targets (mono-repos: go test work -list Fuzz ./...)
 go test -list Fuzz ./...
 
 # Run a specific target (go test -fuzz cannot span multiple packages)
-go test -fuzz=Fuzz -run='FuzzTargetName$' -fuzztime=1m30s ./package
+go test -run='^$' -fuzz='FuzzTargetName$' -fuzztime=1m30s ./package
 ```
 
 Fuzz corpus lives in `testdata/fuzz/` within each package. CI runs each fuzz target for 1m30s
